@@ -1,4 +1,4 @@
-```aura width=860 height=220
+```aura width=860 height=450
 <div style={{
   width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
   fontFamily: 'Inter', overflow: 'hidden', borderRadius: 20,
@@ -23,78 +23,72 @@
   </div>
 
   <div style={{
-    display: 'flex', alignItems: 'center', width: '100%', flex: 1,
-    padding: '24px 40px', gap: 28
+    display: 'flex', flexDirection: 'column', width: '100%', flex: 1,
+    padding: '22px 32px', justifyContent: 'space-between'
   }}>
-    <div style={{
-      width: 96, height: 96, borderRadius: 48,
-      backgroundImage: 'linear-gradient(135deg, #FF9FC4, #C9B6F2)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
-    }}>
-      <img src={github?.user?.avatarUrl ?? 'https://github.com/zeruann.png'} width={88} height={88} style={{ borderRadius: 44 }} />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+      <div style={{
+        width: 84, height: 84, borderRadius: 42,
+        backgroundImage: 'linear-gradient(135deg, #FF9FC4, #C9B6F2)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+      }}>
+        <img src={github?.user?.avatarUrl ?? 'https://github.com/zeruann.png'} width={76} height={76} style={{ borderRadius: 38 }} />
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
+          <div style={{ display: 'flex', fontSize: 32, fontWeight: 800, color: '#5A2A3A', letterSpacing: '-0.8px', lineHeight: 1 }}>
+            {github?.user?.name || github?.user?.login || 'zeruann'}
+          </div>
+          <div style={{ display: 'flex', fontSize: 14, fontWeight: 600, color: '#C2467D' }}>
+            @{github?.user?.login || 'zeruann'}
+          </div>
+        </div>
+        <div style={{ display: 'flex', fontSize: 14, color: '#8A6478' }}>
+          A student passionate about building things
+        </div>
+      </div>
     </div>
 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
-        <div style={{ display: 'flex', fontSize: 36, fontWeight: 800, color: '#5A2A3A', letterSpacing: '-1px', lineHeight: 1 }}>
-          {github?.user?.name || github?.user?.login || 'zeruann'}
-        </div>
-        <div style={{ display: 'flex', fontSize: 15, fontWeight: 600, color: '#C2467D' }}>
-          @{github?.user?.login || 'zeruann'}
-        </div>
+      <div style={{ display: 'flex', fontSize: 12, fontWeight: 700, color: '#C2467D', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+        Tech stack
       </div>
-      <div style={{ display: 'flex', fontSize: 15, color: '#8A6478' }}>
-        A student passionate about building things
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {['React', 'TypeScript', 'JavaScript', 'Node.js', 'MongoDB', 'C#', 'Python', 'Figma', 'HTML', 'CSS'].map(function(t) {
+          return (
+            <div key={t} style={{ display: 'flex', padding: '6px 14px', borderRadius: 999, backgroundColor: 'rgba(255, 255, 255, 0.78)', border: '1.5px solid #F8C8DC', color: '#5A2A3A', fontSize: 13, fontWeight: 600 }}>{t}</div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ display: 'flex', fontSize: 12, fontWeight: 700, color: '#C2467D', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+        Projects
+      </div>
+      <div style={{ display: 'flex', gap: 12, width: '100%' }}>
+        {[
+          { name: 'hazelportfolio', desc: 'Portfolio', lang: 'HTML' },
+          { name: 'Bayan Uprising', desc: 'T140', lang: 'Java' },
+          { name: 'MediFind RocketLabs', desc: 'Team project (fork)', lang: 'PHP' }
+        ].map(function(p) {
+          return (
+            <div key={p.name} style={{
+              display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+              flex: 1, height: 106, padding: 16, borderRadius: 14,
+              backgroundColor: 'rgba(255, 255, 255, 0.82)', border: '1.5px solid #F8C8DC'
+            }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div style={{ display: 'flex', fontSize: 15, fontWeight: 800, color: '#5A2A3A' }}>{p.name}</div>
+                <div style={{ display: 'flex', fontSize: 12, color: '#8A6478' }}>{p.desc}</div>
+              </div>
+              <div style={{ display: 'flex', fontSize: 12, fontWeight: 600, color: '#C2467D' }}>{p.lang}</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   </div>
-</div>
-```
-
-## Tech stack
-
-```aura width=860 height=110
-<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', width: '100%', height: '100%', gap: 10, padding: 8, fontFamily: 'Inter' }}>
-  {['React', 'TypeScript', 'JavaScript', 'Node.js', 'MongoDB', 'C#', 'Python', 'Figma', 'HTML', 'CSS'].map(function(t) {
-    return (
-      <div key={t} style={{ display: 'flex', padding: '10px 20px', borderRadius: 999, backgroundColor: '#FFF3F8', border: '2px solid #F8C8DC', color: '#5A2A3A', fontSize: 16, fontWeight: 600 }}>{t}</div>
-    );
-  })}
-</div>
-```
-
-## Projects
-
-```aura width=280 height=150 link="https://github.com/zeruann/hazelportfolio" inline align=center
-<div style={{ display: 'flex', width: '100%', height: '100%', padding: '0 8px' }}>
-<div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: 22, borderRadius: 20, backgroundImage: 'linear-gradient(135deg, #FFFFFF 0%, #FDEAF2 100%)', border: '2px solid #F8C8DC', fontFamily: 'Inter' }}>
-  <div style={{ display: 'flex', flexDirection: 'column' }}>
-    <div style={{ display: 'flex', fontSize: 20, fontWeight: 800, color: '#5A2A3A' }}>hazelportfolio</div>
-    <div style={{ display: 'flex', fontSize: 14, color: '#8A6478', marginTop: 8 }}>Portfolio</div>
-  </div>
-  <div style={{ display: 'flex', fontSize: 14, fontWeight: 600, color: '#C2467D' }}>HTML</div>
-</div>
-</div>
-```
-```aura width=280 height=150 link="https://github.com/zeruann/BayanUprisingJuanRevolution_LiwanagStudios" inline align=center
-<div style={{ display: 'flex', width: '100%', height: '100%', padding: '0 8px' }}>
-<div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: 22, borderRadius: 20, backgroundImage: 'linear-gradient(135deg, #FFFFFF 0%, #FDEAF2 100%)', border: '2px solid #F8C8DC', fontFamily: 'Inter' }}>
-  <div style={{ display: 'flex', flexDirection: 'column' }}>
-    <div style={{ display: 'flex', fontSize: 20, fontWeight: 800, color: '#5A2A3A' }}>Bayan Uprising</div>
-    <div style={{ display: 'flex', fontSize: 14, color: '#8A6478', marginTop: 8 }}>T140</div>
-  </div>
-  <div style={{ display: 'flex', fontSize: 14, fontWeight: 600, color: '#C2467D' }}>Java</div>
-</div>
-</div>
-```
-```aura width=280 height=150 link="https://github.com/zeruann/MediFind_RocketLabs" inline align=center
-<div style={{ display: 'flex', width: '100%', height: '100%', padding: '0 8px' }}>
-<div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: 22, borderRadius: 20, backgroundImage: 'linear-gradient(135deg, #FFFFFF 0%, #FDEAF2 100%)', border: '2px solid #F8C8DC', fontFamily: 'Inter' }}>
-  <div style={{ display: 'flex', flexDirection: 'column' }}>
-    <div style={{ display: 'flex', fontSize: 20, fontWeight: 800, color: '#5A2A3A' }}>MediFind RocketLabs</div>
-    <div style={{ display: 'flex', fontSize: 14, color: '#8A6478', marginTop: 8 }}>Team project (fork)</div>
-  </div>
-  <div style={{ display: 'flex', fontSize: 14, fontWeight: 600, color: '#C2467D' }}>PHP</div>
-</div>
 </div>
 ```
