@@ -69,7 +69,7 @@
       </div>
       <div style={{ display: 'flex', gap: 12, width: '100%' }}>
         {[
-          { name: 'hazelportfolio', desc: 'Portfolio', lang: 'HTML' },
+          { name: 'COT Instructor Portfolio', desc: '4 Collab · Management System', lang: 'JavaScript' },
           { name: 'Bayan Uprising', desc: 'T140', lang: 'Java' },
           { name: 'MediFind RocketLabs', desc: 'Team project (fork)', lang: 'PHP' }
         ].map(function(p) {
