@@ -1,4 +1,4 @@
-```aura width=860 height=450
+```aura width=860 height=430
 <div style={{
   width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
   fontFamily: 'Inter', overflow: 'hidden', borderRadius: 20,
@@ -63,30 +63,47 @@
       </div>
     </div>
 
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ display: 'flex', fontSize: 12, fontWeight: 700, color: '#C2467D', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-        Projects
+    <div style={{ display: 'flex', gap: 24, width: '100%', paddingTop: 12, borderTop: '1.5px solid #F8C8DC' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
+        <div style={{ display: 'flex', fontSize: 12, fontWeight: 700, color: '#C2467D', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 2 }}>
+          Contact
+        </div>
+        <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
+          <div style={{ display: 'flex', width: 64, fontWeight: 700, color: '#C2467D' }}>email</div>
+          <div style={{ display: 'flex', color: '#5A2A3A' }}>carillo.hazelann14@gmail.com</div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
+          <div style={{ display: 'flex', width: 64, fontWeight: 700, color: '#C2467D' }}>github</div>
+          <div style={{ display: 'flex', color: '#5A2A3A' }}>github.com/zeruann</div>
+        </div>
       </div>
-      <div style={{ display: 'flex', gap: 12, width: '100%' }}>
-        {[
-          { name: 'COT Instructor Portfolio', desc: '4 Collab · Management System', lang: 'JavaScript' },
-          { name: 'Bayan Uprising', desc: 'T140', lang: 'Java' },
-          { name: 'MediFind RocketLabs', desc: 'Team project (fork)', lang: 'PHP' }
-        ].map(function(p) {
-          return (
-            <div key={p.name} style={{
-              display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-              flex: 1, height: 106, padding: 16, borderRadius: 14,
-              backgroundColor: 'rgba(255, 255, 255, 0.82)', border: '1.5px solid #F8C8DC'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ display: 'flex', fontSize: 15, fontWeight: 800, color: '#5A2A3A' }}>{p.name}</div>
-                <div style={{ display: 'flex', fontSize: 12, color: '#8A6478' }}>{p.desc}</div>
-              </div>
-              <div style={{ display: 'flex', fontSize: 12, fontWeight: 600, color: '#C2467D' }}>{p.lang}</div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
+        <div style={{ display: 'flex', fontSize: 12, fontWeight: 700, color: '#C2467D', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 2 }}>
+          GitHub Stats
+        </div>
+        <div style={{ display: 'flex', gap: 24, fontSize: 13 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', width: 68, fontWeight: 700, color: '#C2467D' }}>repos</div>
+              <div style={{ display: 'flex', color: '#5A2A3A', fontWeight: 600 }}>{github?.stats?.totalRepos ?? 0}</div>
             </div>
-          );
-        })}
+            <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', width: 68, fontWeight: 700, color: '#C2467D' }}>stars</div>
+              <div style={{ display: 'flex', color: '#5A2A3A', fontWeight: 600 }}>{github?.stats?.totalStars ?? 0}</div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', width: 76, fontWeight: 700, color: '#C2467D' }}>commits</div>
+              <div style={{ display: 'flex', color: '#5A2A3A', fontWeight: 600 }}>{github?.stats?.totalCommits ?? 0}</div>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', width: 76, fontWeight: 700, color: '#C2467D' }}>followers</div>
+              <div style={{ display: 'flex', color: '#5A2A3A', fontWeight: 600 }}>{github?.user?.followers ?? 0}</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
