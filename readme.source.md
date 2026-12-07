@@ -44,9 +44,7 @@
             @{github?.user?.login || 'zeruann'}
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 14, color: '#8A6478' }}>
-          A student passionate about building things
-        </div>
+
       </div>
     </div>
 
