@@ -60,6 +60,10 @@
         <div style={{ display: 'flex', width: 56, color: '#8E8E93' }}>github</div>
         <div style={{ display: 'flex', color: '#1D1D1F' }}>github.com/zeruann</div>
       </div>
+      <div style={{ display: 'flex', fontSize: 13 }}>
+        <div style={{ display: 'flex', width: 56, color: '#8E8E93' }}>portfolio</div>
+        <div style={{ display: 'flex', color: '#8E8E93' }}>Coming soon</div>
+      </div>
     </div>
 
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 9 }}>
